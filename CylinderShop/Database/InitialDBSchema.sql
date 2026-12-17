@@ -1,0 +1,115 @@
+CREATE TABLE Parts (
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Supplier_ID INTEGER REFERENCES Suppliers(ID),
+
+Number TEXT,
+
+Description TEXT,
+
+COST FLOAT
+
+);
+
+CREATE TABLE Stock (
+
+Part_ID INTEGER PRIMARY KEY REFERENCES Parts(ID),
+
+Quantity INTEGER
+
+);
+
+CREATE TABLE ReservedParts(
+
+WorkOrder_ID INTEGER REFERENCES Workorders(ID),
+
+Part_ID INTEGER REFERENCES Parts(ID),
+
+Quantity INTEGER,
+
+Price FLOAT,
+
+PRIMARY KEY (WorkOrder_ID, Part_ID)
+
+);
+
+CREATE TABLE Estimates(
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Customer_ID INTEGER REFERENCES Customers(ID),
+
+WorkOrder_ID INTEGER REFERENCES Workorders(ID),
+
+Status TEXT
+
+);
+
+CREATE TABLE Workorders (
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Estimate_ID INTEGER REFERENCES Estimates(ID),
+
+Employee_ID INTEGER REFERENCES Employees(ID),
+
+Amount FLOAT,
+
+Hours FLOAT,
+
+Status TEXT
+
+);
+
+CREATE TABLE Invoices (
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Customer_ID INTEGER REFERENCES Customers(ID),
+
+WorkOrder_ID INTEGER REFERENCES Workorders(ID),
+
+Status TEXT
+
+);
+
+CREATE TABLE Customers(
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Name TEXT,
+
+Cell TEXT,
+
+Email TEXT
+
+);
+
+CREATE TABLE Employees (
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Department_ID INTEGER REFERENCES Departments(ID),
+
+Name TEXT
+
+);
+
+CREATE TABLE Departments (
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Name TEXT
+
+);
+
+CREATE TABLE Suppliers(
+
+ID INTEGER PRIMARY KEY AUTOINCREMENT,
+
+Name TEXT,
+
+Cell TEXT
+
+);

@@ -1,0 +1,33 @@
+@CylinderShop_HostAddress = https://localhost:7081
+
+GET {{CylinderShop_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{CylinderShop_HostAddress}}/api/parts
+Content-Type: application/json
+
+{
+  "ID": 0,
+  "Supplier_ID": 0,
+  "Number": "401-A12",
+  "Description": "Wear Band",
+  "Cost": 10.55
+}
+
+###
+
+POST {{CylinderShop_HostAddress}}/api/parts
+Content-Type: application/json
+
+{
+  //Part
+}
+
+###
+
+GET {{CylinderShop_HostAddress}}/api/parts/1
+Content-Type: application/json
+
+###

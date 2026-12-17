@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Cylinder Shop Documentation</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body style="font-family:'Consolas'" id="app">
+
+    <header>
+        <h1>Cylinder Shop API Internal Documentation</h1>
+    </header>
+
+    <!-------------------------- VUE VERSION -------------------------->
+    <div class="heading">
+        <h2>Request Cards</h2>
+    </div>
+    <main>
+        <request-card :types="['GET', 'POST']" :endpoint=`api/parts`></request-card>
+        <request-card :types="['GET']" :endpoint=`api/parts/1`></request-card>
+        <request-card :types="['GET', 'POST', 'PUT', 'PATCH', 'DELETE']" :endpoint=`api/test/nothing`></request-card>
+    </main>
+
+    <script>
+
+        // Pre-Vue
+
+        const SendGETRequest = async (endpoint, responseBox) => {
+            const response = await fetch(endpoint);
+            const data = await response.json();
+
+            let stringData = JSON.stringify(data, null, 4);
+
+
+            document.getElementById(responseBox).textContent = stringData;
+
+        }
+
+        const SendPOSTRequest = async (endpoint, responseBox, part) => {
+            const response = await fetch(endpoint);
+            const data = await response.json();
+
+            let stringData = JSON.stringify(data, null, 4);
+
+
+            document.getElementById(responseBox).textContent = stringData;
+
+        }
+
+        // Vue
+
+        const app = Vue.createApp();
+
+        app.component("request-card", {
+            template: `
+                <div class='request-card'>
+                    <div class='request-type-bar' style='display:flex; max-height:50px; justify-content: space-evenly;'>
+                        <div class='request-type-box' v-for='type in types' :class='type.toLowerCase()'>
+                            <p>{{type}}</p>
+                        </div>
+                    </div>
+                    <div class='request-container'>
+                        <h3 class='endpoint-text'>{{endpoint}}</h3>
+                        <button v-for='type in types' class='request-button' :class='type.toLowerCase()' @click='buttonHandlers[type.toLowerCase()]'>{{type.toUpperCase()}} Request</button>
+                    </div>
+                    <div class='response-container'>
+                        <h3 style='padding:5px;'>Response</h3>
+                        <textarea class='response-text-area' readonly>{{responseText}}</textarea>
+                    </div>
+                </div>
+            `,
+            props: {
+                // Intended to be one or all of: [ 'GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+                types: [],
+                endpoint: ""
+            },
+            data() {
+
+                return {
+                    responseText: "",
+                    buttonHandlers: {
+                        get: async() => {
+                            const response = await fetch(this.endpoint);
+                            const data = await response.json();
+
+                            this.responseText = JSON.stringify(data, null, 4);
+                        },
+                        post: () => { }
+                    }
+                }
+            },
+            methods: {
+
+            }
+        })
+
+        app.mount("#app");
+
+    </script>
+
+
+    <style>
+
+        #app {
+            display: grid;
+            grid-template-rows: 1fr 1fr 7fr;
+            max-height: 100vh;
+            justify-content: center;
+        }
+
+        header {
+            display: flex;
+            text-align: center;
+            box-shadow: 0 2px 10px black;
+        }
+
+        header h1 {
+            flex: 1;
+        }
+
+        main {
+            display: grid;
+            justify-content: right;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 25px;
+        }
+
+        .heading{
+
+            box-shadow: 0 0 10px gray;
+            padding: 0 10px;
+            margin: 20px 0;
+            font-size: 16px;
+            text-align: center;
+            color: white;
+            background: black;
+        }
+
+        .request-card {
+            display: grid;
+            grid-auto-rows: 1fr 2fr 3fr;
+            box-shadow: 0 0 10px black;
+            width: 300px;
+            min-height: 150px;
+            max-height: 500px;
+            margin: 25px 0;
+            padding: 25px;
+        }
+
+        .request-type-box {
+            box-shadow: 1px 1px 2px black;
+            flex: 1;
+            height: 16px;
+            padding: 5px;
+            text-align: center;
+            align-content: center;
+        }
+
+            .request-type-box p {
+                color: white;
+                text-shadow: 1px 1px 2px black;
+                font-size: 16px;
+                font-weight: 900;
+                margin: 0;
+            }
+
+        .request-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .request-button {
+            color: white;
+            text-shadow: 1px 1px 2px black;
+            box-shadow: 1px 1px 5px black;
+            border: none;
+            font-size: 12px;
+            font-weight: 900;
+            margin: 5px;
+            max-height: fit-content;
+        }
+
+        .endpoint-text {
+            margin: 10px;
+            font-size: 20px;
+            font-weight: 900;
+            grid-column: 1 / -1;
+        }
+
+        .response-container {
+            display: grid;
+            grid-auto-rows: 1fr 2fr;
+        }
+
+        .response-text-area {
+            flex: 1;
+            height: 10em;
+            resize: none;
+        }
+
+        .get {
+            background: #0096D6;
+        }
+
+        .post {
+            background: #49A942;
+        }
+
+        .put {
+            background: #92278F;
+        }
+
+        .patch {
+            background: #F8971D;
+        }
+
+        .delete {
+            background: #C41230;
+        }
+    </style>
+</body>
+</html>
